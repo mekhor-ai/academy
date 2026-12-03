@@ -1,10 +1,10 @@
 name: pages
 
-# Publishes the web app (plugins/academy/web) as the online version of the academy.
+# Publishes the web app (plugins/academy/web) to GitHub Pages, an alternative to Vercel. It runs
+# only when started by hand (Actions → pages → Run workflow), after Pages is turned on in Settings
+# → Pages with "GitHub Actions" as the source. To publish on every push, add:
+#   push: { branches: [main], paths: ["plugins/academy/web/**"] }
 on:
-  push:
-    branches: [main]
-    paths: ["plugins/academy/web/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
