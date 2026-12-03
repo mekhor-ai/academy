@@ -1,0 +1,12 @@
+{
+  "name": "mekhor-academy",
+  "private": true,
+  "type": "module",
+  "description": "mekhor Academy: a free, hands-on course in AI and Claude Code.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "node plugins/academy/scripts/serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "mekhor-academy",
+  "owner": {
+    "name": "mekhor AI",
+    "url": "https://github.com/mekhor-ai"
+  },
+  "metadata": {
+    "description": "mekhor Academy: a free, hands-on course in AI and Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "academy",
+      "source": "./plugins/academy",
+      "description": "Learn AI and Claude Code step by step: lessons, animations, games, tests and real practice."
+    }
+  ]
+}

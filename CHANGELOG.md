@@ -1,0 +1,37 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+First version.
+
+- Web app: welcome and starting point (new to AI, or new to Claude Code), a guided path, lessons
+  in five steps that unlock in order (Learn, See it, Try it, Play, Episode), XP, progress
+  saved in the browser.
+- 27 lessons across six tracks, each with a narrated animation, a hands-on simulator, a real
+  practice guide for Claude Code, a game and a cartoon episode: AI basics (4), Claude Code
+  fundamentals (8), context engineering (4), from spec to code (5), AI for your whole team (2),
+  scaling up (4).
+- Curriculum of six tracks, ordered from easiest to hardest, from AI basics to scaling up.
+- Cartoon episodes: every lesson ends with an animated office story (walking, gestures, faces,
+  speech bubbles, a zoomed screen, camera moves and browser voices), then questions that replay
+  each moment as a flashback. The detailed illustrated style has a cast of eleven, each with
+  their own clothes, hair and features, blinking eyes and eight expressions, plus three rooms
+  (open office, meeting room, kitchen), all drawn in code with no image files.
+- Rewards: XP, seven rank titles, stars and a badge per lesson (Gold or Silver), and sharing (card image,
+  LinkedIn post, text for Slack).
+- Resuming: progress is saved after every step, and an unfinished episode offers to continue at the
+  exact moment or question where the learner left. The local app always uses the same address
+  (reusing a copy that's already running), so saved progress never seems to vanish.
+- Mek the guide: an animated robot at the bottom of the screen who walks to whatever he's talking
+  about, talks (with a voice, if voices are on), and carries the next action in his bubble, so there
+  is less scrolling and clicking. He uses the most natural voice the browser offers, in a tone that
+  follows his mood, and varies his reactions ("Cool!", "Nailed it!", "Tch, so close!"). One "Voices"
+  switch in the menu covers Mek and the episode cast.
+- Episodes play like a video: the controls sit on the picture and appear on hover (or a tap), and
+  the questions and the result open on top of the blurred episode, with "Show the moment" to look
+  at the flashback. No scrolling between watching and answering.
+- Website-ready: works fully in any browser without Claude Code; the Claude Code practice is an
+  optional, folded section; shared posts link to wherever the academy is hosted; link preview card;
+  `vercel.json` for Vercel hosting; a compact lesson header with the steps pinned on screen.
+- Claude Code plugin: `/academy:start`, `/academy:practice <lesson>`, `/academy:tutor <lesson>`,
+  and a real practice hook scoped to the practice folder.

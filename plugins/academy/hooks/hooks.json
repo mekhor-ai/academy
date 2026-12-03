@@ -1,0 +1,17 @@
+{
+  "description": "The academy's practice guard. It only acts inside the practice folder (mekhor-academy-practice): everywhere else it does nothing.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/practice-guard.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

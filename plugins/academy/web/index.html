@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mekhor Academy: learn AI and Claude Code, step by step</title>
+  <meta name="description" content="A free, hands-on course in AI and Claude Code: short lessons, animations, practice, games, and a cartoon episode to finish every lesson. For complete beginners and developers alike.">
+  <meta name="theme-color" content="#0e0b1a">
+  <!-- Link previews (LinkedIn, Slack, X). When the site gets its final address, make og:image and
+       og:url absolute (for example https://academy.example.com/assets/social-card.png): some
+       sites only show the image with a full address. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mekhor Academy">
+  <meta property="og:title" content="mekhor Academy: learn AI and Claude Code, step by step">
+  <meta property="og:description" content="Free and hands-on: short lessons, practice, games, and a cartoon episode to finish every lesson.">
+  <meta property="og:image" content="assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="app/styles.css">
+  <link rel="stylesheet" href="app/rewards.css">
+  <link rel="stylesheet" href="app/cartoon.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <img src="assets/icon-64.png" alt="" width="32" height="32">
+      <span>mekhor <strong>Academy</strong></span>
+    </a>
+    <div class="topbar-right">
+      <a id="xp" class="xp" href="#/me">0 XP</a>
+      <div class="menu-wrap">
+        <button id="menu-button" class="icon-btn" aria-haspopup="true" aria-expanded="false" aria-label="Menu">⋯</button>
+        <div id="menu" class="menu" hidden>
+          <a href="#/me">My rank and achievements</a>
+          <button id="voices">Voices: on</button>
+          <button id="change-path">Change where I start</button>
+          <button id="reset">Reset my progress</button>
+          <a href="https://github.com/mekhor-ai/academy" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="app" class="container">
+    <noscript>mekhor Academy needs JavaScript to run its lessons.</noscript>
+  </main>
+  <footer class="sitefoot container">
+    <span>mekhor Academy · free and open source (MIT)</span>
+    <span>Unofficial: not affiliated with or endorsed by Anthropic.</span>
+  </footer>
+  <script type="module" src="app/main.js"></script>
+</body>
+</html>

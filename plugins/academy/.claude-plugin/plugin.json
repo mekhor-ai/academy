@@ -1,0 +1,13 @@
+{
+  "name": "academy",
+  "version": "0.1.0",
+  "description": "mekhor Academy: learn AI and Claude Code step by step, with lessons, animations, games, tests and real hands-on practice in your own Claude Code.",
+  "author": {
+    "name": "Arman Hussain",
+    "url": "https://www.linkedin.com/in/arman-hussain-a2a91b118"
+  },
+  "homepage": "https://github.com/mekhor-ai/academy",
+  "repository": "https://github.com/mekhor-ai/academy",
+  "license": "MIT",
+  "keywords": ["learning", "education", "claude-code", "ai", "beginners", "tutorial"]
+}

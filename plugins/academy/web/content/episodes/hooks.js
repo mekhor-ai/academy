@@ -1,0 +1,121 @@
+// Episode for "Hooks": The Fixtures Disaster.
+// This episode is the lesson's test. Every learn card is acted out in a scene, and every question
+// says which cards it covers (tests check that none is missed). Everyone here is made up.
+
+const ASK = "> Clean up this project. Delete anything we don't need.";
+
+export default {
+  lesson: "hooks",
+  title: "The Fixtures Disaster",
+  intro: "Friday afternoon at a small software team. Sam wants a tidy project before the release, and Claude Code is happy to help. A little too happy. Watch closely: afterwards, you'll help the team fix it.",
+  pass: 0.8,
+  badge: { icon: "🪝", name: "Guardrail Smith" },
+  set: [{ type: "desk", id: "sam-desk", x: 340 }, { type: "door" }],
+  cast: {
+    sam: { name: "Sam", role: "Junior developer", look: { skin: "#f1c7a5", hair: "curly", hairColor: "#7a4a26", shirt: "#2fbf8f" }, voice: { gender: "male", pitch: 1.15, rate: 1.08 } },
+    leo: { name: "Leo", role: "Senior developer", look: { skin: "#8d5a3b", hair: "short", hairColor: "#1b1b1b", shirt: "#e0675f", glasses: true }, voice: { gender: "male", pitch: 0.85, rate: 1.02 } },
+    priya: { name: "Priya", role: "Team lead", look: { skin: "#c98d6b", hair: "bun", hairColor: "#2b1a14", shirt: "#5b7cfa" }, voice: { gender: "female", pitch: 1, rate: 1.03 } },
+  },
+  beats: [
+    { time: "14:05", do: [{ actor: "sam", at: 200, face: "right", pose: "type", mood: "happy" }], narrate: "Friday, 14:05. Sam asks Claude Code to tidy up the project before the release. The team's CLAUDE.md says: never delete the test fixtures." },
+    { say: "sam", mood: "happy", pose: "type", text: "Claude, clean up this project. Delete anything we don't need.", screen: { kind: "terminal", title: "Claude Code", lines: [{ text: ASK, kind: "you" }] } },
+    { wait: 3200, screen: { kind: "terminal", title: "Claude Code", lines: [{ text: ASK, kind: "you" }, { text: "● Bash(rm -rf tmp/ test/fixtures/)", kind: "tool" }, { text: "⚠ Removed tmp/ (8 files) and test/fixtures/ (212 files)", kind: "warn" }] } },
+    { screen: null, do: [{ actor: "leo", enter: "door", walk: 590, face: "left", pose: "panic", mood: "shocked" }] },
+    { say: "leo", mood: "shocked", pose: "panic", bubble: "shout", fx: "shout", shake: true, camera: { zoom: 1.6, on: "leo" }, text: "THE TEST FIXTURES ARE GONE! Our CLAUDE.md says never delete them!", mark: "deleted" },
+    { say: "sam", camera: null, mood: "sad", pose: "facepalm", fx: "sweat", text: "But the rule was right there... I'll restore them from git. How do we stop this from happening again?" },
+    { say: "leo", mood: "thinking", pose: "explain", text: "A rule in CLAUDE.md is advice. Claude follows it most of the time. Not every time." },
+
+    { do: [{ actor: "priya", enter: "door", walk: 770, face: "left", pose: "hips", mood: "neutral" }], others: { leo: { face: "right" } } },
+    { say: "priya", mood: "neutral", pose: "explain", text: "Then we make it a guarantee: a hook. A script that runs at a fixed moment, every single time. Before a command runs, it can check it and block it." },
+    {
+      say: "priya", mood: "happy", pose: "point", text: "Here it is, in the project's settings file.", mark: "config",
+      screen: { kind: "terminal", title: ".claude/settings.json", lines: [
+        { text: "\"hooks\": {", kind: "" },
+        { text: "  \"PreToolUse\": [{", kind: "tool" },
+        { text: "    \"matcher\": \"Bash\",", kind: "warn" },
+        { text: "    \"hooks\": [{ \"type\": \"command\", \"command\": \"node .claude/hooks/guard.js\" }]", kind: "" },
+        { text: "  }]", kind: "tool" },
+        { text: "}", kind: "" },
+      ] },
+    },
+    { say: "sam", mood: "thinking", pose: "think", face: "right", text: "What's the matcher for?" },
+    { say: "priya", mood: "neutral", pose: "explain", text: "It says which tools the hook watches. Bash means every shell command goes through our guard first." },
+    { say: "priya", screen: null, mood: "thinking", pose: "think", text: "And while we're at it: every file Claude edits gets formatted. Every time. No more formatting comments in reviews.", mark: "format" },
+    { say: "leo", mood: "thinking", pose: "shrug", text: "What about our release checklist, the step-by-step one we keep pasting into the chat? Another hook?", mark: "checklist" },
+    { say: "priya", mood: "happy", pose: "explain", text: "No, that's know-how, not a guarantee. Make it a skill, and Claude loads it when a release comes up. Hooks are for what must happen every time." },
+    { say: "sam", mood: "thinking", pose: "think", face: "right", text: "Should I put all this in my own settings, on my laptop?", mark: "where" },
+    { say: "priya", mood: "happy", pose: "point", text: "Put it in the project's settings file and commit it. Then the whole team gets the same guardrails." },
+
+    {
+      time: "15:10",
+      narrate: "15:10. The hook is in. Sam tries the very same request again.",
+      do: [{ actor: "sam", pose: "type", mood: "worried", face: "right" }],
+      screen: { kind: "terminal", title: "Claude Code", lines: [
+        { text: ASK, kind: "you" },
+        { text: "● Bash(rm -rf tmp/ test/fixtures/)", kind: "tool" },
+        { text: "⛔ PreToolUse hook (exit code 2): deleting test/fixtures/ is not allowed.", kind: "block" },
+        { text: "The hook blocked that. I'll remove only tmp/.", kind: "" },
+        { text: "✓ Removed tmp/ (8 files)", kind: "ok" },
+      ] },
+    },
+    { say: "sam", mood: "laugh", pose: "cheer", fx: "sparkle", screen: null, text: "It blocked it! And Claude found a safer way all by itself.", mark: "blocked" },
+    { say: "leo", mood: "happy", pose: "wave", text: "A rule asks. A hook makes sure.", others: { priya: { mood: "happy", pose: "cheer" } } },
+    { narrate: "The end. Rules for advice, skills for know-how, hooks for guarantees." },
+  ],
+  questions: [
+    {
+      mark: "deleted",
+      covers: ["Instructions can be forgotten", "A hook is a script at a fixed moment"],
+      q: "The rule was in CLAUDE.md, but the fixtures were still deleted. What would have guaranteed they weren't?",
+      options: ["Writing the rule in capital letters", "A PreToolUse hook that blocks deleting test/fixtures", "A skill explaining why fixtures matter", "Asking Claude to promise"],
+      answer: 1,
+      why: "CLAUDE.md is advice, followed most of the time. A PreToolUse hook runs before every command, every single time.",
+      concept: "Rules vs hooks",
+    },
+    {
+      mark: "config",
+      covers: ["Where hooks live"],
+      q: "In Priya's settings file, what does \"matcher\": \"Bash\" do?",
+      options: ["It picks which tools the hook watches: here, every shell command", "It makes the hook run only on Fridays", "It names the person who wrote the hook", "It turns the hook off for Bash"],
+      answer: 0,
+      why: "A hook is an event (PreToolUse), a matcher (which tools) and a command to run.",
+      concept: "Matchers",
+    },
+    {
+      mark: "format",
+      covers: ["Gate, react, observe", "A hook is a script at a fixed moment"],
+      q: "Priya wants every edited file formatted, every time. Which hook fits?",
+      options: ["A PreToolUse hook that blocks edits", "A PostToolUse hook that runs the formatter after each edit", "A line in the README", "A reminder at the start of each session"],
+      answer: 1,
+      why: "\"After every edit\" is exactly PostToolUse: it reacts once the tool has run.",
+      concept: "PostToolUse",
+    },
+    {
+      mark: "checklist",
+      covers: ["Rule, skill or hook?"],
+      q: "Leo asks about the step-by-step release checklist the team keeps pasting in. What should it become?",
+      options: ["A PreToolUse hook", "A PostToolUse hook", "A skill that Claude loads when a release comes up", "Nothing: keep pasting it"],
+      answer: 2,
+      why: "Know-how for a task is a skill. Hooks are for things that must happen every single time.",
+      concept: "Skills vs hooks",
+    },
+    {
+      mark: "where",
+      covers: ["Where hooks live"],
+      q: "Where should the hooks go so the whole team gets them?",
+      options: ["Sam's personal settings on his laptop", "A message in the team chat", "A sticky note on Leo's monitor", "The project's .claude/settings.json, committed to the repository"],
+      answer: 3,
+      why: "Project settings live in the repository, so everyone who works on it gets the same guardrails.",
+      concept: "Project settings",
+    },
+    {
+      mark: "blocked",
+      covers: ["How a block works"],
+      q: "How did the hook stop the command, and what happened next?",
+      options: ["It closed Claude Code", "It asked Leo for permission", "Its script exited with code 2: the command was blocked and the reason went back to Claude, which chose a safer way", "It deleted the fixtures and restored them later"],
+      answer: 2,
+      why: "Exit code 2 blocks the tool call, and the message is feedback Claude uses to change its plan.",
+      concept: "Exit code 2",
+    },
+  ],
+};
