@@ -15,6 +15,8 @@
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-9b6dff" alt="Claude Code plugin">
 </p>
 
+<p align="center"><strong>▶ Start learning in your browser: <a href="https://mekhor-academy.vercel.app/">mekhor-academy.vercel.app</a></strong><br>Nothing to install, no sign-in. Your progress stays in your browser.</p>
+
 ---
 
 Most people learn AI tools by trial and error: a prompt here, a blog post there, and a lot of

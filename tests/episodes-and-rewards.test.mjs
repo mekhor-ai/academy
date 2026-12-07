@@ -98,7 +98,7 @@ test("share text names the achievement and links the academy", () => {
   const lesson = shareText({ kind: "lesson", title: "Hooks", correct: 6, total: 6, rank });
   assert.match(lesson, /Hooks/);
   assert.match(lesson, /6\/6/);
-  assert.match(lesson, /github\.com\/mekhor-ai\/academy/);
+  assert.match(lesson, /mekhor-academy\.vercel\.app/);
   const withBadge = shareText({ kind: "lesson", title: "Hooks", correct: 6, total: 6, rank, badge: badgeFor({ icon: "🪝", name: "Guardrail Smith" }, 1) });
   assert.match(withBadge, /Guardrail Smith \(Gold\)/);
   assert.match(shareText({ kind: "rank", rank }), new RegExp(rank.title));

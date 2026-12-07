@@ -1,7 +1,7 @@
 // Rewards: rank titles earned with XP, stars for episode scores, lesson badges, and the text
 // people share. Pure, so it's tested in Node.
 
-export const SITE = "https://github.com/mekhor-ai/academy";
+export const SITE = "https://mekhor-academy.vercel.app/";
 
 // A complete lesson is worth 140 XP (4 steps × 10, plus 100 for passing the episode), and the
 // course has 27 lessons. The ranks are spread across the course, so finishing every lesson earns
