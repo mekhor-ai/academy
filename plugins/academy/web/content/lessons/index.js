@@ -12,6 +12,7 @@ import mcp from "./mcp.js";
 import subagents from "./subagents.js";
 import hooks from "./hooks.js";
 import whatsInContext from "./whats-in-context.js";
+import untrustedContent from "./untrusted-content.js";
 import modelsAndEffort from "./models-and-effort.js";
 import cachingAndCost from "./caching-and-cost.js";
 import maps from "./maps.js";
@@ -42,6 +43,7 @@ export const LESSONS = {
   [subagents.id]: subagents,
   [hooks.id]: hooks,
   [whatsInContext.id]: whatsInContext,
+  [untrustedContent.id]: untrustedContent,
   [modelsAndEffort.id]: modelsAndEffort,
   [cachingAndCost.id]: cachingAndCost,
   [maps.id]: maps,

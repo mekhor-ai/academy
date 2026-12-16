@@ -338,3 +338,10 @@ main { flex: 1; padding-block: 24px 48px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Code shows exactly the characters you'd type: no ligatures turning <!-- , -> or != into symbols.
+   font-feature-settings, unlike font-variant-ligatures, isn't reset by the font shorthand. */
+code, pre, .code, .blank, .term-body, .term-input, .term-bar, .tm-input, .tm-word, .tm-run, .tm-corpus,
+.editor-tab, .share-text, .ep-screen, .scene-svg text, .stage-svg text, .ep-svg text, .cx-tok, .cx-meter-label {
+  font-feature-settings: "liga" 0, "calt" 0;
+}

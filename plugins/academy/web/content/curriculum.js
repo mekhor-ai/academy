@@ -36,6 +36,7 @@ export const TRACKS = [
     audience: "Get better answers by managing what the model sees.",
     lessons: [
       { id: "whats-in-context", title: "What's in your context", summary: "Everything the model sees in one call, and the layers that are always, sometimes or never loaded.", ready: true },
+      { id: "untrusted-content", title: "Untrusted content", summary: "When text tries to give orders: prompt injection, the dangerous mix, and the approvals that stop it.", ready: true },
       { id: "models-and-effort", title: "Choosing a model and effort", summary: "Big model or small, more thinking or less: matching the tool to the task.", ready: true },
       { id: "caching-and-cost", title: "Tokens, caching and cost", summary: "Why a stable setup is cheaper and faster, and how to keep it that way.", ready: true },
       { id: "maps", title: "Maps of your code", summary: "Write down what's expensive to look up: architecture levels, schemas and diagrams as code.", ready: true },

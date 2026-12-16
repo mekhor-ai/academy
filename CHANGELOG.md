@@ -2,6 +2,12 @@
 
 ## Unreleased (0.2.0)
 
+- New lesson: **Untrusted content** (Context engineering, after What's in your context), with its
+  episode *The README That Wanted Our Keys* and a harmless real practice: prompt injection, where it
+  hides, the dangerous mix (private data, untrusted content, a way out), permissions the text can't
+  change, and reading every approval.
+- Permission modes and the sandbox: the sandbox limits writes and asks before new sites, but it
+  isn't a security wall; unattended work belongs in a container or a separate machine.
 - New lesson: **Code review with Claude** (From spec to code, after Quality gates), with its episode
   *The Coupon That Paid Customers* and a real practice guide: a reviewer with fresh eyes
   (`/code-review`), picking the depth, checking findings before acting, and reviewing every change.
