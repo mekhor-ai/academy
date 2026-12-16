@@ -7,8 +7,8 @@ export default {
   learn: [
     { icon: "💥", title: "Two agents, one folder", body: "Run two Claude sessions in the **same folder** on different tasks and they trip over each other: one edits a file the other is halfway through, tests run against a mix of both changes, and nobody knows whose bug it is." },
     { icon: "🌳", title: "Git worktrees", body: "A **worktree** is an extra folder with a different branch of the same repository checked out. No stashing, no switching branches: each task gets its own folder, sharing one git history." },
-    { icon: "✳️", title: "Claude Code + worktrees", body: "Start a session in its own worktree with `claude --worktree <name>` (or `-w`). Each session works in its own folder on its own branch, side by side." },
-    { icon: "🛰️", title: "Background sessions", body: "Long tasks can run in the **background** while you work on something else; Claude Code's agent view lets you see what's running and check in on each one." },
+    { icon: "✳️", title: "Claude Code + worktrees", body: "Start a session in its own worktree with `claude --worktree <name>` (or `-w`; leave out the name and Claude picks one). Each session works in its own folder on its own branch, side by side." },
+    { icon: "🛰️", title: "Background sessions", body: "Long tasks can run in the **background** while you work on something else; the **agent view** (`claude agents`) shows every background session on one screen, so you can check in on each one." },
     { icon: "🧹", title: "Keep them short-lived", body: "Use parallel work for **independent** tasks. Merge each branch when it's done, then remove its worktree. Long-lived parallel branches drift apart and end in painful merges." },
   ],
   scene: {

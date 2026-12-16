@@ -7,7 +7,7 @@ export default {
   learn: [
     { icon: "🧵", title: "A session is one conversation", body: "Everything since you typed `claude` is one **session**: your messages, its answers, the files it read. That's its context, and it's saved as you go." },
     { icon: "▶️", title: "Pick up where you left off", body: "Closed the terminal? `claude --continue` reopens your most recent session. `claude --resume` shows a list, so you can pick an older one." },
-    { icon: "⏪", title: "Rewind a wrong turn", body: "Claude Code keeps **checkpoints** of its own file edits. Press **Esc twice** (or type `/rewind`) to go back to an earlier point, in the code, the conversation, or both." },
+    { icon: "⏪", title: "Rewind a wrong turn", body: "Claude Code keeps **checkpoints** of its own file edits. Press **Esc twice** on an empty prompt (or type `/rewind`) to go back to an earlier point, in the code, the conversation, or both. Changes made by shell commands (deleting a file, a migration) aren't in checkpoints: git is still your safety net." },
     { icon: "🧹", title: "Clear or compact", body: "Starting a different task? `/clear` gives a fresh, empty context. Long session getting slow? `/compact` replaces the history with a summary, to free up room." },
     { icon: "💾", title: "Checkpoints aren't backups", body: "Checkpoints track **Claude's own edits**, not everything: changes made by shell commands, or by you outside the session, may not rewind. For real safety, commit to git often." },
   ],

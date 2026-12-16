@@ -4,9 +4,10 @@
 
 ## Steps
 
-1. **Usage.** Ask the learner to type `/cost` in a session (if they're on a subscription plan,
-   explain that it shows less detail, and that the usage page in their account settings is the
-   place to look). Point out input, cached and output tokens where shown.
+1. **Usage.** Ask the learner to type `/usage` in a session (`/cost` opens the same screen). Point
+   out input, cached and output tokens in the session block. On a subscription plan, explain that
+   the session's token counts and cost estimate are meant for pay-per-token users and aren't their
+   bill; their plan usage bars on the same screen are what count.
 2. **Set up.** Create `~/mekhor-academy-practice/caching/CLAUDE.md` whose first line is
    `Last updated: <today's date and time>` followed by three useful, stable lines.
 3. **Spot it.** Ask: which line would break prompt caching if a script rewrote it every hour? Let

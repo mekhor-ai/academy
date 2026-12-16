@@ -9,7 +9,7 @@ export default {
     { icon: "🗃️", title: "Prompt caching", body: "So the provider **caches** the unchanged beginning of the context. Reading from the cache is much cheaper and faster than processing it fresh. Claude Code uses this automatically." },
     { icon: "🧱", title: "Keep the start stable", body: "The cache works from the **start** of the context. Change something near the top (a timestamp, today's date, generated output in `CLAUDE.md`) and everything after it must be processed fresh again." },
     { icon: "⏳", title: "Caches expire", body: "A cache lives for a few minutes after it was last used. After a long break, the first message pays full price to rebuild it. That's normal, but worth knowing." },
-    { icon: "📈", title: "Watch the numbers", body: "Check your usage: how many tokens were sent, how many came **from the cache**, and how many were written. In Claude Code, `/cost` shows the session's usage when you pay per token." },
+    { icon: "📈", title: "Watch the numbers", body: "Check your usage: how many tokens were sent, how many came **from the cache**, and how many were written. In Claude Code, `/usage` shows them (`/cost` is another name for it). The token counts and cost estimate are meant for pay-per-token users; on a subscription, the same screen shows how much of your plan you've used." },
   ],
   scene: {
     title: "The cached prefix",
@@ -54,9 +54,9 @@ export default {
       {
         type: "prompt",
         say: "Check the session's usage.",
-        suggestions: ["/cost"],
-        accept: ["/cost", "cost", "usage"],
-        hint: "Type /cost.",
+        suggestions: ["/usage"],
+        accept: ["/usage", "usage", "/cost", "cost"],
+        hint: "Type /usage.",
         output: [
           { kind: "claude", text: "Input: 1.2M tokens · from cache: 1.1M · output: 38k" },
           { kind: "ok", text: "Most of the context was read from the cache: cheaper and faster." },

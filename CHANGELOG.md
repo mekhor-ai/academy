@@ -1,6 +1,19 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## Unreleased (0.2.0)
+
+- Lessons checked against the current Claude Code docs:
+  - Tokens, caching and cost: usage is shown by `/usage` (`/cost` is another name for it); the
+    token counts and cost estimate are for pay-per-token users, while subscribers see plan usage.
+  - Sessions and checkpoints: Esc twice works on an empty prompt, and changes made by shell
+    commands aren't in checkpoints, so git stays the safety net.
+  - Parallel work: the worktree name is optional; the agent view is opened with `claude agents`,
+    and background sessions start with `claude --bg` or `/bg`.
+  - Under the hood: the command line is one of the settings layers, and lists such as allowed
+    commands are combined across layers.
+  - Learn from your own sessions: what the `/insights` report covers.
+
+## 0.1.0 (2026-12-06)
 
 First version.
 
