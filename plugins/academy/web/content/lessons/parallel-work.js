@@ -18,7 +18,7 @@ export default {
       { id: "w1", x: 400, y: 60, icon: "🩹", label: "hotfix worktree", w: 150 },
       { id: "w2", x: 400, y: 150, icon: "✨", label: "feature worktree", w: 160 },
       { id: "w3", x: 400, y: 240, icon: "🧽", label: "refactor worktree", w: 160 },
-      { id: "main", x: 590, y: 150, icon: "🌿", label: "main" },
+      { id: "main", x: 575, y: 150, icon: "🌿", label: "main" },
     ],
     states: [
       { caption: "Three tasks, one folder: the sessions overwrite each other's changes.", mood: "oops", show: ["repo"], bad: ["repo"], note: { at: "repo", text: "who changed cart.js?!" } },

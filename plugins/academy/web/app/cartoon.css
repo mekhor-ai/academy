@@ -70,6 +70,8 @@ main { padding-bottom: 140px; }
 @media (max-width: 640px) {
   .guide-mek .mek { width: 64px; height: 64px; }
   .guide-bubble { font-size: 0.92rem; }
+  .guide-close { width: 36px; height: 36px; top: 2px; right: 2px; display: grid; place-items: center; }
+  .guide-text { padding-right: 28px; }
 }
 
 /* Scene: data-driven flow diagrams */

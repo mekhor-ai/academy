@@ -6,15 +6,48 @@
 //     states: [{ caption, mood, show: ["a", "b"] | "*", hot: ["a"], arrows: ["a>b"],
 //                packet: { from: "a", to: "b", text, bad? }, note: { at: "b", text } }],
 //   }
+//
+// On a phone a 640-wide diagram shrinks to half size and its labels become unreadable, so with
+// { portrait: true } the same scene is drawn on its side: left-to-right becomes top-to-bottom.
 
-const W = 640;
-const H = 300;
 const BOX_H = 70;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-export function flowScene(def) {
-  const nodes = Object.fromEntries(def.nodes.map((n) => [n.id, { w: 118, ...n }]));
+// Where everything goes. Landscape: the 640 x 300 box the lessons are written in. Portrait: x and y
+// swap, and the long axis is squeezed a little so the scene isn't taller than a phone screen.
+export function flowLayout(def, { portrait = false } = {}) {
+  const [X0, W, H] = portrait ? [-35, 375, 460] : [0, 640, 300];
+  const place = (n) => (portrait ? { ...n, x: n.y, y: Math.round(n.x * 0.65 + 20) } : n);
+  const nodes = Object.fromEntries(def.nodes.map((n) => [n.id, { w: 118, ...place(n) }]));
+  if (portrait) spreadRows(Object.values(nodes), X0, W);
+  return { X0, W, H, nodes, boxHeight: BOX_H };
+}
+
+// On its side, boxes that were stacked in a column end up in a row, closer together than they are
+// wide. Where boxes in a row would overlap, spread the whole row evenly across the width (slimmer
+// if needed), keeping their order.
+function spreadRows(list, X0, W) {
+  const rows = [];
+  for (const n of [...list].sort((a, b) => a.y - b.y)) {
+    const row = rows.find((r) => r.some((m) => Math.abs(m.y - n.y) < BOX_H));
+    row ? row.push(n) : rows.push([n]);
+  }
+  const GAP = 8;
+  for (const row of rows) {
+    row.sort((a, b) => a.x - b.x);
+    const clash = row.some((n, i) => i && row[i - 1].x + row[i - 1].w / 2 + GAP > n.x - n.w / 2);
+    if (!clash) continue;
+    const slot = (W - GAP * (row.length + 1)) / row.length;
+    row.forEach((n, i) => {
+      n.w = Math.min(n.w, slot);
+      n.x = X0 + GAP + i * (slot + GAP) + slot / 2;
+    });
+  }
+}
+
+export function flowScene(def, { portrait = false } = {}) {
+  const { X0, W, H, nodes } = flowLayout(def, { portrait });
   const pairs = [...new Set(def.states.flatMap((s) => s.arrows || []))];
 
   const arrowLine = (pair) => {
@@ -33,7 +66,7 @@ export function flowScene(def) {
   return {
     title: def.title,
     steps: def.states.map((s) => ({ caption: s.caption, mood: s.mood || "happy" })),
-    markup: `<svg viewBox="0 0 ${W} ${H}" class="scene-svg" role="img" aria-label="${esc(def.title)}">
+    markup: `<svg viewBox="${X0} 0 ${W} ${H}" class="scene-svg${portrait ? " portrait" : ""}" role="img" aria-label="${esc(def.title)}">
       <defs><marker id="fl-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" class="fl-head"/></marker></defs>
       ${pairs.map(arrowLine).join("")}
       ${Object.values(nodes).map((n) => `<g class="fl-node" data-id="${n.id}">
@@ -71,7 +104,7 @@ export function flowScene(def) {
       if (s.note) {
         const n = nodes[s.note.at];
         note.querySelector("text").textContent = s.note.text;
-        const x = Math.min(W - 115, Math.max(115, n.x));
+        const x = Math.min(X0 + W - 115, Math.max(X0 + 115, n.x));
         note.style.transform = `translate(${x}px, ${Math.min(H - 24, n.y + 66)}px)`;
         note.style.opacity = "1";
       } else note.style.opacity = "0";

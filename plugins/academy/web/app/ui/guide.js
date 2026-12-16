@@ -9,7 +9,10 @@ import { mekMarkup } from "./mascot.js";
 import { rankedVoices, TONE } from "./voices.js";
 import { spokenText } from "../lib/spoken.js";
 
-const SIZE = 84;
+// On phones (the same 640px breakpoint as the stylesheet) Mek is smaller and stays in his corner:
+// walking across a narrow screen would put him on top of what the learner is reading.
+const narrow = () => window.innerWidth <= 640;
+const size = () => (narrow() ? 64 : 84);
 let el;
 let bubble;
 let textEl;
@@ -48,16 +51,17 @@ export function initGuide({ sound }) {
 }
 
 function home() {
-  return Math.max(8, window.innerWidth - SIZE - 24);
+  return Math.max(8, window.innerWidth - size() - (narrow() ? 10 : 24));
 }
 
 function setMood(mood) {
-  face.innerHTML = mekMarkup(mood, SIZE);
+  face.innerHTML = mekMarkup(mood, size());
 }
 
 // Walk (glide, with a bob) to a horizontal position.
 function moveTo(target, instant) {
-  const max = window.innerWidth - SIZE - 8;
+  if (narrow()) target = home();
+  const max = window.innerWidth - size() - 8;
   const nx = Math.max(8, Math.min(max, target));
   const from = x ?? nx;
   x = nx;
@@ -80,9 +84,9 @@ function moveTo(target, instant) {
 function placeBubble() {
   const w = Math.min(380, window.innerWidth - 24);
   bubble.style.width = `${w}px`;
-  const left = Math.max(12 - x, Math.min(window.innerWidth - 12 - w - x, SIZE / 2 - w / 2));
+  const left = Math.max(12 - x, Math.min(window.innerWidth - 12 - w - x, size() / 2 - w / 2));
   bubble.style.left = `${left}px`;
-  bubble.style.setProperty("--tail", `${Math.max(16, Math.min(w - 16, SIZE / 2 - left))}px`);
+  bubble.style.setProperty("--tail", `${Math.max(16, Math.min(w - 16, size() / 2 - left))}px`);
 }
 
 // Mek speaks with the most natural voice the browser has, in a tone that matches his mood.
@@ -109,12 +113,12 @@ export async function say(html, opts = {}) {
     let r = near.getBoundingClientRect();
     // Mek and his bubble live at the bottom of the screen. If the thing he's talking about is down
     // there, lift the page a little so it sits just above him instead of behind him.
-    const zone = window.innerHeight - (SIZE + 170);
+    const zone = window.innerHeight - (size() + 170);
     if (r.bottom > zone) {
       window.scrollBy({ top: r.bottom - zone, behavior: reducedMotion() ? "auto" : "smooth" });
       r = { left: r.left, width: r.width };
     }
-    moveTo(r.left + r.width / 2 - SIZE / 2);
+    moveTo(r.left + r.width / 2 - size() / 2);
   }
   setMood(mood);
   bubble.hidden = false;
@@ -182,7 +186,7 @@ export function goHome() {
 function startWandering() {
   clearInterval(wanderTimer);
   wanderTimer = setInterval(() => {
-    if (!bubble.hidden || el.classList.contains("away") || reducedMotion() || document.hidden) return;
+    if (!bubble.hidden || el.classList.contains("away") || reducedMotion() || document.hidden || narrow()) return;
     const spot = home() - Math.random() * Math.min(260, window.innerWidth / 3);
     moveTo(spot);
   }, 14000);

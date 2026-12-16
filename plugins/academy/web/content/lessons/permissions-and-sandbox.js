@@ -25,7 +25,7 @@ export default {
       { id: "rules", x: 270, y: 150, icon: "📋", label: "allow / deny" },
       { id: "you", x: 270, y: 255, icon: "🙂", label: "you decide" },
       { id: "box", x: 470, y: 150, icon: "🧱", label: "sandbox", w: 130 },
-      { id: "secret", x: 590, y: 60, icon: "🔑", label: ".env" },
+      { id: "secret", x: 575, y: 60, icon: "🔑", label: ".env" },
     ],
     states: [
       { caption: "Claude wants to run the tests. An allow rule says that's always fine: no question needed.", mood: "happy", show: ["claude", "rules", "box"], arrows: ["claude>rules", "rules>box"], packet: { from: "claude", to: "box", text: "npm test ✓" } },
