@@ -2,6 +2,8 @@
 
 ## Unreleased (0.2.0)
 
+- Progress: a lesson added behind a learner's progress is open straight away, and a track they had
+  already started stays open, so new lessons never lock anyone out of where they were.
 - New lesson: **Untrusted content** (Context engineering, after What's in your context), with its
   episode *The README That Wanted Our Keys* and a harmless real practice: prompt injection, where it
   hides, the dangerous mix (private data, untrusted content, a way out), permissions the text can't

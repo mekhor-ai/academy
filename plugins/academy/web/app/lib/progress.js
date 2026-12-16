@@ -75,12 +75,19 @@ export function isTrackOpen(tracks, state, trackId) {
 }
 
 // A lesson opens when its track is open and every earlier ready lesson in it is passed.
-// Lessons that aren't written yet never block the ones after them.
+// Lessons that aren't written yet never block the ones after them. Ground a learner has already
+// covered stays open: a lesson is open if they've passed it or any ready lesson after it in the
+// course, so a new lesson added behind their progress is simply available, and never locks them out.
 export function isLessonOpen(tracks, state, lessonId) {
-  for (const track of tracks) {
+  const order = tracks.flatMap((t) => t.lessons.filter((l) => l.ready).map((l) => l.id));
+  const at = order.indexOf(lessonId);
+  if (at >= 0 && order.slice(at).some((id) => isPassed(state, id))) return true;
+  for (const [t, track] of tracks.entries()) {
     const at = track.lessons.findIndex((l) => l.id === lessonId);
     if (at < 0) continue;
-    if (!track.lessons[at].ready || !isTrackOpen(tracks, state, track.id)) return false;
+    // A track the learner has already started (or gone past) stays open.
+    const reached = tracks.slice(t).some((tr) => tr.lessons.some((l) => l.ready && isPassed(state, l.id)));
+    if (!track.lessons[at].ready || !(reached || isTrackOpen(tracks, state, track.id))) return false;
     return track.lessons.slice(0, at).filter((l) => l.ready).every((l) => isPassed(state, l.id));
   }
   return false;
