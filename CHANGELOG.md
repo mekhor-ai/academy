@@ -1,6 +1,33 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## Unreleased (0.2.0)
+
+- Progress: a lesson added behind a learner's progress is open straight away, and a track they had
+  already started stays open, so new lessons never lock anyone out of where they were.
+- New lesson: **Untrusted content** (Context engineering, after What's in your context), with its
+  episode *The README That Wanted Our Keys* and a harmless real practice: prompt injection, where it
+  hides, the dangerous mix (private data, untrusted content, a way out), permissions the text can't
+  change, and reading every approval.
+- Permission modes and the sandbox: the sandbox limits writes and asks before new sites, but it
+  isn't a security wall; unattended work belongs in a container or a separate machine.
+- New lesson: **Code review with Claude** (From spec to code, after Quality gates), with its episode
+  *The Coupon That Paid Customers* and a real practice guide: a reviewer with fresh eyes
+  (`/code-review`), picking the depth, checking findings before acting, and reviewing every change.
+- The top rank, Claude Code Master, now needs every lesson in the course, so it moves as lessons are
+  added.
+- Fixed: Mek read apostrophes and other escaped characters aloud as their codes ("hash 39").
+- Lessons checked against the current Claude Code docs:
+  - Tokens, caching and cost: usage is shown by `/usage` (`/cost` is another name for it); the
+    token counts and cost estimate are for pay-per-token users, while subscribers see plan usage.
+  - Sessions and checkpoints: Esc twice works on an empty prompt, and changes made by shell
+    commands aren't in checkpoints, so git stays the safety net.
+  - Parallel work: the worktree name is optional; the agent view is opened with `claude agents`,
+    and background sessions start with `claude --bg` or `/bg`.
+  - Under the hood: the command line is one of the settings layers, and lists such as allowed
+    commands are combined across layers.
+  - Learn from your own sessions: what the `/insights` report covers.
+
+## 0.1.0 (2026-12-06)
 
 First version.
 

@@ -1,12 +1,15 @@
 // Rewards: rank titles earned with XP, stars for episode scores, lesson badges, and the text
 // people share. Pure, so it's tested in Node.
 
+import { allLessons } from "../../content/curriculum.js";
+
 export const SITE = "https://mekhor-academy.vercel.app/";
 
-// A complete lesson is worth 140 XP (4 steps × 10, plus 100 for passing the episode), and the
-// course has 27 lessons. The ranks are spread across the course, so finishing every lesson earns
-// the top title. Tests check that the top rank is reachable.
+// A complete lesson is worth 140 XP (4 steps × 10, plus 100 for passing the episode). The ranks are
+// spread across the course, and the top title needs every written lesson, so it moves when a lesson
+// is added. Tests check that the top rank is reachable.
 export const XP_PER_LESSON = 140;
+const READY_LESSONS = allLessons().filter((l) => l.ready).length;
 export const RANKS = [
   { xp: 0, title: "Curious Visitor", icon: "🌱" },
   { xp: 1 * XP_PER_LESSON, title: "AI Apprentice", icon: "🔍" },
@@ -14,7 +17,7 @@ export const RANKS = [
   { xp: 8 * XP_PER_LESSON, title: "Context Keeper", icon: "📚" },
   { xp: 13 * XP_PER_LESSON, title: "Agent Wrangler", icon: "🤠" },
   { xp: 19 * XP_PER_LESSON, title: "Workflow Architect", icon: "🏗️" },
-  { xp: 27 * XP_PER_LESSON, title: "Claude Code Master", icon: "🏆" },
+  { xp: READY_LESSONS * XP_PER_LESSON, title: "Claude Code Master", icon: "🏆" },
 ];
 
 export function rankFor(xp) {

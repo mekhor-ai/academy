@@ -6,7 +6,7 @@ export default {
   minutes: 11,
   learn: [
     { icon: "🗂️", title: "Your sessions are data", body: "Every session is a record of how you work with Claude: what you asked, where it went wrong, what you had to repeat. Looking back at them shows patterns you'd never notice day to day." },
-    { icon: "📋", title: "Usage reports", body: "Claude Code can analyse your past sessions and write a **report** (the `/insights` command): which projects, what worked, and where you hit friction. It's a mirror for your way of working." },
+    { icon: "📋", title: "Usage reports", body: "Claude Code can analyse your past sessions and write a **report** (the `/insights` command): which projects, where you hit friction, and features worth trying. It's a mirror for your way of working." },
     { icon: "🧱", title: "Turn friction into fixes", body: "Same correction every week? Add it to `CLAUDE.md`. Same instruction pasted daily? A command. Same permission question all day? An allow rule. Every repeated friction is a setup change waiting to happen." },
     { icon: "📡", title: "Team monitoring", body: "For a whole team, Claude Code can export usage metrics through **OpenTelemetry** to your own monitoring: sessions, cost, tool use. Trends across the team, not guesses." },
     { icon: "🕶️", title: "Privacy first", body: "A report reads your transcripts, which can contain anything you've pasted. Know what's in it before you share it, and agree with your team what's monitored and why." },

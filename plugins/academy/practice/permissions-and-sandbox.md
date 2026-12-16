@@ -21,5 +21,5 @@ nowhere else.
    second session in that folder.
 5. **Watch them work.** In the second session: *run the tests* (no question), then *show me the .env
    file* (refused by the deny rule).
-6. **Wrap up** as the practice rules say. Mention the sandbox for anything unattended, and least
+6. **Wrap up** as the practice rules say. Mention a container or separate machine for anything unattended, and least
    privilege.

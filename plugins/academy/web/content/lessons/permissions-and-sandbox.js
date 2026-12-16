@@ -15,7 +15,7 @@ export default {
     { icon: "🙋", title: "Claude asks before acting", body: "By default, Claude Code **asks you** before it edits a file or runs a command. Reading is usually free; changing things needs your yes." },
     { icon: "🎚️", title: "Permission modes", body: "Press **Shift+Tab** to switch modes: the normal mode asks each time; *accept edits* lets it edit files without asking; **plan mode** lets it look around and plan, but change nothing. Modes that skip every question are only for isolated, throwaway environments." },
     { icon: "📋", title: "Allow and deny rules", body: "In `.claude/settings.json` you can **allow** safe, common commands (like running the tests) so it stops asking, and **deny** dangerous ones (like reading `.env` or `rm -rf`) so they never run." },
-    { icon: "🧱", title: "The sandbox", body: "The **sandbox** runs commands inside walls set by your operating system: only certain folders, limited network. Even if something goes wrong, it can't reach beyond the walls." },
+    { icon: "🧱", title: "The sandbox", body: "The **sandbox** runs commands inside limits set by your operating system: they can only write in your project folder, and they ask before reaching sites you haven't allowed. It catches mistakes, but it isn't a security wall: for real isolation, use a container or a separate machine." },
     { icon: "🔐", title: "Least privilege", body: "Give exactly the access the task needs, and no more. More freedom for Claude should always come with more isolation around it." },
   ],
   scene: {
@@ -31,7 +31,7 @@ export default {
       { caption: "Claude wants to run the tests. An allow rule says that's always fine: no question needed.", mood: "happy", show: ["claude", "rules", "box"], arrows: ["claude>rules", "rules>box"], packet: { from: "claude", to: "box", text: "npm test ✓" } },
       { caption: "Something new and risky? It comes to you to decide.", mood: "think", show: ["claude", "rules", "you", "box"], arrows: ["claude>rules", "rules>you"], hot: ["you"], packet: { from: "rules", to: "you", text: "git push? [y/n]" } },
       { caption: "Reading your secrets file? A deny rule blocks it, every time.", mood: "oops", show: "*", arrows: ["claude>rules"], bad: ["secret"], packet: { from: "claude", to: "rules", text: "read .env ✗", bad: true } },
-      { caption: "And whatever does run, runs inside the sandbox: only certain folders, limited network.", mood: "happy", show: "*", hot: ["box"], arrows: ["rules>box"], note: { at: "box", text: "can't reach beyond the walls" } },
+      { caption: "And commands that do run stay inside the sandbox: writes only in your project, and a question before new sites.", mood: "happy", show: "*", hot: ["box"], arrows: ["rules>box"], note: { at: "box", text: "writes stay in the project" } },
       { caption: "Least privilege: allow what the task needs, deny what it never should, isolate the rest.", mood: "wow", show: "*", arrows: ["claude>rules", "rules>box", "rules>you"] },
     ],
   },
@@ -66,7 +66,7 @@ export default {
         say: "A teammate wants to let Claude run unattended overnight with no questions at all. What's the safe way?",
         options: [
           { text: "Turn off all questions on their everyday laptop.", why: "Then one mistake can reach everything on that laptop." },
-          { text: "Only inside an isolated environment (a sandbox or container) with limited files and network.", right: true, why: "More freedom needs more isolation: least privilege." },
+          { text: "Only inside an isolated environment (a container or a separate machine) with limited files and network.", right: true, why: "More freedom needs more isolation: least privilege." },
           { text: "Ask Claude to promise to be careful.", why: "A promise isn't a wall." },
         ],
       },

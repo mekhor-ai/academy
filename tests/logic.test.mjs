@@ -44,6 +44,26 @@ test("lessons that aren't written never open and never block", () => {
   assert.equal(P.nextLesson(tracks, s).id, "c");
 });
 
+test("a lesson added behind a learner's progress is open, and never locks what they had reached", () => {
+  const tracks = [
+    { id: "basics", lessons: [{ id: "a", ready: true }] },
+    { id: "claude-code", lessons: [{ id: "b", ready: true }, { id: "new", ready: true }, { id: "c", ready: true }] },
+    { id: "later", lessons: [{ id: "d1", ready: true }, { id: "d2", ready: true }] },
+  ];
+  // Passed everything up to d1 before "new" existed: halfway through the last track.
+  let s = { ...P.emptyProgress(), path: "beginner" };
+  for (const id of ["a", "b", "c", "d1"]) s = P.recordEpisode(s, id, 1, 0.8);
+  assert.equal(P.isLessonOpen(tracks, s, "new"), true, "the new lesson is available");
+  assert.equal(P.isLessonOpen(tracks, s, "d2"), true, "the track they'd started stays open");
+  assert.equal(P.nextLesson(tracks, s).id, "new", "and it's suggested next");
+  // Someone who hadn't got that far still goes in order.
+  let t = { ...P.emptyProgress(), path: "beginner" };
+  for (const id of ["a", "b"]) t = P.recordEpisode(t, id, 1, 0.8);
+  assert.equal(P.isLessonOpen(tracks, t, "new"), true);
+  assert.equal(P.isLessonOpen(tracks, t, "c"), false, "c still waits for the new lesson");
+  assert.equal(P.isLessonOpen(tracks, t, "d1"), false, "the next track still waits");
+});
+
 test("XP: each step once, the pass bonus once, a missed pass mark completes nothing", () => {
   let s = P.emptyProgress();
   s = P.completeStep(s, "hooks", "learn");

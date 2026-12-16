@@ -15,6 +15,7 @@ merges it and cleans up.
    `cart.js` and a commit.
 4. **Merge and clean up.** Back on `main`, merge the branches, then remove the worktrees
    (`git worktree remove …`) and show `git worktree list` again.
-5. **Background work.** Mention that long tasks can run in the background and be checked in on from
-   the agent view.
+5. **Background work.** Mention that long tasks can run in the background (`claude --bg`, or `/bg` inside a
+   session) and be checked in on from the agent view, opened with `claude agents`. Agent view is
+   in research preview, so it may change.
 6. **Wrap up** as the practice rules say: one worktree per independent task, short-lived.

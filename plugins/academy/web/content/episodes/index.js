@@ -12,6 +12,7 @@ import mcp from "./mcp.js";
 import subagents from "./subagents.js";
 import hooks from "./hooks.js";
 import whatsInContext from "./whats-in-context.js";
+import untrustedContent from "./untrusted-content.js";
 import modelsAndEffort from "./models-and-effort.js";
 import cachingAndCost from "./caching-and-cost.js";
 import maps from "./maps.js";
@@ -19,6 +20,7 @@ import specs from "./specs.js";
 import testsAsDone from "./tests-as-done.js";
 import implementationLoop from "./implementation-loop.js";
 import qualityGates from "./quality-gates.js";
+import codeReview from "./code-review.js";
 import loops from "./loops.js";
 import sharedSetup from "./shared-setup.js";
 import plugins from "./plugins.js";
@@ -41,6 +43,7 @@ export const EPISODES = {
   [subagents.lesson]: subagents,
   [hooks.lesson]: hooks,
   [whatsInContext.lesson]: whatsInContext,
+  [untrustedContent.lesson]: untrustedContent,
   [modelsAndEffort.lesson]: modelsAndEffort,
   [cachingAndCost.lesson]: cachingAndCost,
   [maps.lesson]: maps,
@@ -48,6 +51,7 @@ export const EPISODES = {
   [testsAsDone.lesson]: testsAsDone,
   [implementationLoop.lesson]: implementationLoop,
   [qualityGates.lesson]: qualityGates,
+  [codeReview.lesson]: codeReview,
   [loops.lesson]: loops,
   [sharedSetup.lesson]: sharedSetup,
   [plugins.lesson]: plugins,

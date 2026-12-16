@@ -10,8 +10,8 @@ Do all of this in a **second** Claude Code session, so this coaching session isn
    the sea). Ask the learner to open a second terminal there and run `claude`.
 2. **A few edits.** In their session, have them ask for three small edits one after another (add a
    title; rhyme the last line; add a fifth line). Each edit leaves a checkpoint.
-3. **Rewind.** Have them press **Esc twice** (or type `/rewind`) and go back to before the third
-   edit. Ask them to check `poem.txt`: the fifth line is gone.
+3. **Rewind.** Have them press **Esc twice** with the prompt empty (or type `/rewind`) and go back to
+   before the third edit. Ask them to check `poem.txt`: the fifth line is gone.
 4. **Leave and come back.** Have them exit (`/exit` or Ctrl+C twice), then run `claude --continue`
    in the same folder. Their conversation is back. Mention `claude --resume` for older sessions.
 5. **Clear vs compact.** Explain in two sentences: `/clear` for a new task, `/compact` to shrink a
