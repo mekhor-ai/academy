@@ -50,6 +50,7 @@ export const TRACKS = [
       { id: "tests-as-done", title: "Tests define done", summary: "Given, when, then: examples the agent can check its own work against.", ready: true },
       { id: "implementation-loop", title: "The implementation loop", summary: "Small steps, a validator, clear stop conditions, and you deciding.", ready: true },
       { id: "quality-gates", title: "Quality gates", summary: "Checks that give the same answer every time, and only ever let quality go up.", ready: true },
+      { id: "code-review", title: "Code review with Claude", summary: "A reviewer with fresh eyes, and findings you check before you act on them.", ready: true },
       { id: "loops", title: "Loops", summary: "Let the agent repeat until a condition holds, safely and without gaming the measure.", ready: true },
     ],
   },

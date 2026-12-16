@@ -1,0 +1,40 @@
+// Episode for "Code review with Claude": The Coupon That Paid Customers. Everyone here is made up.
+import { cast } from "./cast.js";
+
+export default {
+  lesson: "code-review",
+  title: "The Coupon That Paid Customers",
+  intro: "Sam has finished coupon discounts for the online shop, and every test is green. It's Friday afternoon, and Sam wants to merge before the weekend sale. Watch closely: afterwards, you'll help review it.",
+  pass: 0.8,
+  badge: { icon: "🔍", name: "Bug Catcher" },
+  set: [{ type: "desk", id: "sam-desk", x: 340 }, { type: "door" }],
+  cast: cast("sam", "leo", "priya"),
+  beats: [
+    { time: "15:30", do: [{ actor: "sam", at: 200, face: "right", pose: "type", mood: "happy" }], narrate: "Friday, 15:30. Sam's coupon feature is done, and the weekend sale starts tomorrow." },
+    { say: "sam", mood: "happy", pose: "type", text: "Claude, you wrote this with me. Is it good?", screen: { kind: "chat", title: "same session", lines: [{ from: "you", text: "Is it good?" }, { from: "ai", text: "Looks great! Clean code, and all 18 tests pass." }] }, mark: "same" },
+    { do: [{ actor: "leo", enter: "door", walk: 600, face: "left", pose: "idle", mood: "thinking" }] },
+    { say: "leo", screen: null, mood: "thinking", pose: "hips", text: "You asked the session that wrote it. Of course it likes it. It already believes it's right." },
+    { say: "leo", mood: "neutral", pose: "explain", text: "Code review means someone other than the author reads the change. The author sees what they meant; a reviewer sees what's actually there.", mark: "eyes" },
+    { say: "leo", mood: "neutral", pose: "point", text: "Run /code-review. It reviews in a separate subagent with its own context, so it reads the change without your assumptions." },
+    { say: "sam", mood: "neutral", pose: "type", text: "Fine. /code-review...", screen: { kind: "terminal", title: "/code-review", lines: [{ text: "1 · discount.js:14 · a 100% coupon makes the total negative", kind: "warn" }, { text: "2 · discount.js:22 · rounding may lose a cent", kind: "warn" }] }, mark: "fresh" },
+    { say: "sam", screen: null, mood: "shocked", pose: "panic", bubble: "shout", fx: "shout", shake: true, text: "A NEGATIVE total?! With a 100% coupon we'd PAY people to take our stuff!" },
+    { say: "sam", mood: "worried", pose: "type", fx: "sweat", text: "Quick, I'll change everything it says, both of them, right now!" },
+    { do: [{ actor: "priya", enter: "door", walk: 780, face: "left", pose: "idle", mood: "neutral" }], others: { leo: { face: "right" } } },
+    { say: "priya", mood: "thinking", pose: "explain", text: "Wait. A finding is a claim to check, not an order. Prove the first one with a failing test. Then look at the second.", mark: "claims" },
+    { say: "sam", mood: "neutral", pose: "type", text: "Test with a 100% coupon...", screen: { kind: "terminal", title: "tests", lines: [{ text: "expected total 0, got -4.99", kind: "block" }, { text: "1 failing", kind: "warn" }] } },
+    { say: "sam", screen: null, mood: "thinking", pose: "think", text: "Real bug, fixed now. But the rounding one is wrong: our prices are whole cents. Nothing gets rounded." },
+    { say: "priya", mood: "happy", pose: "point", text: "Then push back with that reason and dismiss it. You decide what ships, not the reviewer." },
+    { say: "leo", mood: "thinking", pose: "think", text: "Next week's payments change is bigger. That one gets /code-review ultra: a deep review in the cloud. It's billed separately, so we save it for changes like that.", mark: "depth" },
+    { say: "priya", mood: "neutral", pose: "explain", text: "And from Monday, every pull request gets a review the same way. The findings go on the PR with --comment. Our gates check what can be measured; review catches the rest.", mark: "routine" },
+    { say: "sam", mood: "laugh", pose: "cheer", fx: "sparkle", text: "Merged! And nobody gets paid to shop this weekend.", others: { leo: { mood: "happy", pose: "cheer" }, priya: { mood: "happy" } } },
+    { narrate: "The end. A reviewer with fresh eyes, findings checked before acting, the depth matched to the risk, and a review on every change." },
+  ],
+  questions: [
+    { mark: "same", covers: ["Fresh eyes, own context"], q: "Why wasn't \"Looks great!\" a real review?", options: ["Sam typed the question wrong", "It came from the same session that wrote the code, which already believes it's right", "The tests were broken", "Claude can't review code"], answer: 1, why: "Ask a reviewer with its own context: `/code-review` runs in a separate subagent.", concept: "Fresh context" },
+    { mark: "eyes", covers: ["A second pair of eyes"], q: "What is code review, as Leo put it?", options: ["Running the tests again", "Someone other than the author reading the change before it ships", "Counting lines of code", "Asking the author to double-check"], answer: 1, why: "The author sees what they meant; a reviewer sees what's actually there.", concept: "Code review" },
+    { mark: "fresh", covers: ["Fresh eyes, own context", "Pick the depth"], q: "What did `/code-review` review when Sam ran it with nothing after it?", options: ["The whole repository from scratch", "Only the last file Sam opened", "Sam's branch and uncommitted changes", "Yesterday's pull requests"], answer: 2, why: "With no target it reviews your current changes; you can also name a PR, a branch or a file.", concept: "/code-review" },
+    { mark: "claims", covers: ["Findings are claims"], q: "Sam wanted to change everything the review said. What did Priya say instead?", options: ["Merge first, check later", "Delete the reviewer", "Ask the same session if the findings are right", "Check each finding: prove real ones with a failing test, push back on false alarms"], answer: 3, why: "A finding is a claim to check. You decide what ships.", concept: "Findings are claims" },
+    { mark: "depth", covers: ["Pick the depth"], q: "Why save `/code-review ultra` for the payments change?", options: ["It's a deep review in the cloud, billed separately: worth it where a missed bug costs most", "It's the only level that finds bugs", "It runs faster than the others", "It merges the code for you"], answer: 0, why: "Match the depth to the risk.", concept: "Review depth" },
+    { mark: "routine", covers: ["Make it routine"], q: "What did the team decide from Monday?", options: ["Only review on Fridays", "Review every pull request the same way, with findings posted on the PR", "Replace the tests with reviews", "Stop using gates"], answer: 1, why: "Gates check what can be measured; review catches logic, edge cases and intent.", concept: "Routine review" },
+  ],
+};

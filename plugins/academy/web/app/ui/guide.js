@@ -7,6 +7,7 @@
 import { h, reducedMotion } from "./dom.js";
 import { mekMarkup } from "./mascot.js";
 import { rankedVoices, TONE } from "./voices.js";
+import { spokenText } from "../lib/spoken.js";
 
 const SIZE = 84;
 let el;
@@ -88,10 +89,7 @@ function placeBubble() {
 // Code and file names are spoken as plain words.
 function speak(text, mood) {
   if (!soundOn() || !("speechSynthesis" in window)) return;
-  const spoken = text
-    .replace(/<[^>]+>/g, "")
-    .replace(/[*`_]/g, "")
-    .replace(/\.(json|md|js|env)\b/gi, " dot $1");
+  const spoken = spokenText(text);
   const u = new SpeechSynthesisUtterance(spoken);
   const voice = rankedVoices("male")[0] || rankedVoices()[0];
   if (voice) u.voice = voice;

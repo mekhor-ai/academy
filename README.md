@@ -54,7 +54,7 @@ lesson.
 - **XP** for every step and lesson, and **titles** as you level up through the course: Curious
   Visitor, AI Apprentice, Prompt Explorer, Context Keeper, Agent Wrangler, Workflow Architect, and
   Claude Code Master for finishing every lesson.
-- **A badge for every lesson**, named after what you mastered (Hallucination Hunter, Guardrail Smith, Factory Builder…): Gold for a perfect episode, Silver for a pass. Collect all 27 on your profile.
+- **A badge for every lesson**, named after what you mastered (Hallucination Hunter, Guardrail Smith, Factory Builder…): Gold for a perfect episode, Silver for a pass. Collect them all on your profile.
 - **Share** any achievement: a card image to download, a LinkedIn post with the text filled in,
   or text to paste into Slack.
 
@@ -92,12 +92,12 @@ From easiest to hardest. Every lesson only uses ideas taught before it.
 3. **Context engineering**: what's in your context · choosing a model and effort · tokens, caching
    and cost · maps of your code
 4. **From spec to code**: specs before code · tests define done · the implementation loop ·
-   quality gates · loops
+   quality gates · code review with Claude · loops
 5. **AI for your whole team**: one shared setup · plugins and marketplaces
 6. **Scaling up**: under the hood · learn from your own sessions · parallel work with worktrees ·
    beyond vanilla
 
-All 27 lessons are ready, each with its own episode, from *The Policy That Never Was* (what a
+All 28 lessons are ready, each with its own episode, from *The Policy That Never Was* (what a
 language model is) to *The Factory Floor* (the software factory). The rest are on the way, and contributions are welcome.
 
 ## Run it from a clone

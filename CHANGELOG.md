@@ -2,6 +2,12 @@
 
 ## Unreleased (0.2.0)
 
+- New lesson: **Code review with Claude** (From spec to code, after Quality gates), with its episode
+  *The Coupon That Paid Customers* and a real practice guide: a reviewer with fresh eyes
+  (`/code-review`), picking the depth, checking findings before acting, and reviewing every change.
+- The top rank, Claude Code Master, now needs every lesson in the course, so it moves as lessons are
+  added.
+- Fixed: Mek read apostrophes and other escaped characters aloud as their codes ("hash 39").
 - Lessons checked against the current Claude Code docs:
   - Tokens, caching and cost: usage is shown by `/usage` (`/cost` is another name for it); the
     token counts and cost estimate are for pay-per-token users, while subscribers see plan usage.
