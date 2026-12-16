@@ -53,7 +53,7 @@ export function renderLearn(root, lesson, done) {
 // ---------- See it: an animated scene with captions ----------
 
 export function renderSee(root, lesson, done) {
-  const scene = typeof lesson.scene === "object" ? flowScene(lesson.scene) : SCENES[lesson.scene];
+  const scene = typeof lesson.scene === "object" ? flowScene(lesson.scene, { portrait: window.innerWidth <= 640 }) : SCENES[lesson.scene];
   const svg = svgEl(scene.markup);
   // One Mek on screen: the guide in the corner narrates each moment of the scene in his bubble.
   const caption = h("p", { class: "visually-hidden", "aria-live": "polite" });

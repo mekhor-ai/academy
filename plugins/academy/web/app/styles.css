@@ -345,3 +345,15 @@ code, pre, .code, .blank, .term-body, .term-input, .term-bar, .tm-input, .tm-wor
 .editor-tab, .share-text, .ep-screen, .scene-svg text, .stage-svg text, .ep-svg text, .cx-tok, .cx-meter-label {
   font-feature-settings: "liga" 0, "calt" 0;
 }
+
+/* Phones: nothing wider than the screen, and everything you tap at least about 40px tall (fingers,
+   not mouse pointers). Same 640px breakpoint as Mek's. */
+@media (max-width: 640px) {
+  .tm { grid-template-columns: minmax(0, 1fr); }
+  .tm-main, .tm-side { min-width: 0; padding: 16px; }
+  .chip { white-space: normal; text-align: left; }
+  .back { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; margin-left: -6px; }
+  .btn.small { min-height: 40px; padding: 8px 14px; }
+  input[type="range"] { height: 32px; }
+  .ep-controls .btn { min-height: 40px; }
+}

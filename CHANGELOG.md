@@ -2,6 +2,12 @@
 
 ## Unreleased (0.2.0)
 
+- Phones: See-it diagrams are drawn on their side (top to bottom) so their labels stay readable;
+  Mek is smaller and stays in his corner instead of walking over the content, and his bubble
+  stays on screen; nothing is wider than the screen (the context-window simulator was); buttons,
+  the Back link, the bubble's close button and the temperature slider are big enough for a finger.
+  A test checks that every scene fits its frame without overlapping boxes, on wide screens and
+  phones. Two scenes had a box poking past the right edge on wide screens too.
 - Progress: a lesson added behind a learner's progress is open straight away, and a track they had
   already started stays open, so new lessons never lock anyone out of where they were.
 - New lesson: **Untrusted content** (Context engineering, after What's in your context), with its
